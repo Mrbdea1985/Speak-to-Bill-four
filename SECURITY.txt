@@ -1,0 +1,6 @@
+SECURITY
+- Never request or store a user's ChatGPT password, session cookie, or API key.
+- Credentials are stored only on the local machine in ~/.config/speakbuild-chatgpt/accounts.json.
+- Keep token files private; do not upload them, commit them, or share screenshots containing them.
+- This package requests both identity and plan-use scopes; users may deny the plan-use permission.
+- OAuth login is not yet connected to SpeakBuild's AI task execution in this add-on alone.

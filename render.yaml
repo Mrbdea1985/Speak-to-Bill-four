@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: speakbuild-node-rebuild
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: SB_ACCESS_PASSWORD
+        generateValue: true

@@ -1,0 +1,17 @@
+import express from "express";
+import dotenv from "dotenv";
+import fs from "fs";
+import path from "path";
+import os from "os";
+import {fileURLToPath} from "url";
+dotenv.config();
+const app=express(),port=process.env.PORT||3000;
+const root=path.dirname(fileURLToPath(import.meta.url));
+app.use(express.json({limit:"2mb"}));
+app.use(express.static(path.join(root,"public")));
+const accessPassword=process.env.SB_ACCESS_PASSWORD||"";
+app.use("/api",(req,res,next)=>{if(req.path==="/status")return next();if(!accessPassword)return res.status(503).json({error:"Access protection is not configured. Set SB_ACCESS_PASSWORD."});if(req.headers["x-speakbuild-password"]!==accessPassword)return res.status(401).json({error:"Access password incorrect or missing."});next();});
+app.get("/api/status",(req,res)=>res.json({configured:false,connectionMode:"chatgpt-plan-local-runtime",host:os.hostname(),localRuntime:false}));
+app.post("/api/build",(req,res)=>res.status(503).json({error:"ChatGPT-plan sign-in requires SpeakBuild to run in the user's local runtime with the OpenAI Sign in with ChatGPT DevKit. This server-only prototype does not proxy ChatGPT credentials or use API keys."}));
+app.post("/api/repair",(req,res)=>res.status(503).json({error:"AI repair is not enabled until the local ChatGPT connection runtime is installed."}));
+app.listen(port,"0.0.0.0",()=>console.log(`SpeakBuild transition package running on ${port}`));

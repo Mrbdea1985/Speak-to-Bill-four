@@ -1,0 +1,10 @@
+{
+  "name": "speakbuild-chatgpt-login-addon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local OAuth sign-in and ChatGPT plan-usage connection module for SpeakBuild (no API key).",
+  "type": "module",
+  "scripts": {"start":"node src/bridge.js","test":"node --test"},
+  "dependencies": {"jose":"^6.1.3"},
+  "engines": {"node": ">=20"}
+}
